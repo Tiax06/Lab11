@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+#creo la classe Tratta
 @dataclass
 class Tratta:
     id : int

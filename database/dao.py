@@ -8,7 +8,7 @@ class DAO:
         """
     # TODO
     @staticmethod
-    def get_stazioni() -> dict[int, Stazione] | None: #creo un dizionario di oggetti che ha come chiave l'id della stazione e come valore l'oggetto Stazione (con i relativi dati)
+    def get_stazioni() -> dict[int, Stazione] | None: #creo un dizionario di oggetti che ha come chiave l'id della stazione e come valore l'oggetto Stazione
         cnx = DBConnect.get_connection()
         result = {}
 
@@ -40,7 +40,7 @@ class DAO:
         return result
 
     @staticmethod
-    def get_tratte() -> dict[int, Tratta] | None: #creo un dizionario di oggetti che ha come chiave l'id della tratta e come valore l'oggetto Tratta (con i relativi dati)
+    def get_tratte() -> dict[int, Tratta] | None: #creo un dizionario di oggetti che ha come chiave l'id della tratta e come valore l'oggetto Tratta
         cnx = DBConnect.get_connection()
         result = {}
 

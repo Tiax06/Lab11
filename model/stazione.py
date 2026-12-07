@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+#creo la classe Stazione
 @dataclass
 class Stazione:
     id : int
