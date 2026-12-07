@@ -14,6 +14,30 @@ class Model:
         :param year: anno limite fino al quale selezionare le tratte da includere.
         """
         # TODO
+        stazioni = DAO.get_stazioni() #importo le stazioni dal DAO (dizionario di oggetti)
+        tratte = DAO.get_tratte() #importo le tratte dal DAO (dizionario di oggetti)
+
+        grafo = nx.Graph() #creo un grafo vuoto
+
+        for id_tratta, tratta in tratte.items():
+            if tratta.anno <= year:
+                stazione1 = stazioni.get(tratta.id_stazione1)
+                stazione2 = stazioni.get(tratta.id_stazione2)
+
+                if stazione1 is not None and stazione2 is not None:
+                    grafo.add_node(stazione1)
+                    grafo.add_node(stazione2)
+                    grafo.add_edge(stazione1,
+                                   stazione2,
+                                   id = id_tratta,
+                                   distanza=tratta.distanza,
+                                   tipo=tratta.tipo,
+                                   durata=tratta.durata,
+                                   anno=tratta.anno,
+                                   )
+
+        self.G = grafo
+
 
     def get_nodes(self):
         """
@@ -21,6 +45,11 @@ class Model:
         :return: lista delle stazioni presenti nel grafo.
         """
         # TODO
+        if self.G is None:
+            return []
+        else:
+            lista = list(self.G.nodes())
+            return lista
 
     def get_num_neighbors(self, node):
         """
@@ -29,6 +58,11 @@ class Model:
         :return: numero di vicini diretti del nodo indicato
         """
         # TODO
+        if self.G is None or node not in self.G:
+            return 0
+        else:
+            lista = list(self.G.neighbors(node))
+            return len(lista)
 
     def get_num_connected_components(self):
         """
@@ -36,6 +70,11 @@ class Model:
         :return: numero di componenti connesse
         """
         # TODO
+        if self.G is None:
+            return 0
+        else:
+            num_comp = nx.number_connected_components(self.G)
+            return num_comp
 
     def get_reachable(self, start):
         """
